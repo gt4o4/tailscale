@@ -26,6 +26,7 @@ on:
     - cron: "13 0 * * *"
 jobs:
   ssh-integrationtest:
+    if: github.repository == 'tailscale/tailscale'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
