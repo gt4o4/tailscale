@@ -28,6 +28,7 @@ concurrency:
 
 jobs:
   golangci:
+    if: github.repository == 'tailscale/tailscale'
     name: lint
     runs-on: ubuntu-latest
     steps:
