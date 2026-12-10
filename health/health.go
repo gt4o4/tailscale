@@ -1277,6 +1277,10 @@ func (t *Tracker) showUpdateWarnable() (*Warnable, bool) {
 	if cv == nil || cv.RunningLatest || cv.LatestVersion == "" {
 		return nil, false
 	}
+	// A custom build can be ahead of the release known by control.
+	if version.AtLeast(version.Short(), cv.LatestVersion) {
+		return nil, false
+	}
 	if cv.UrgentSecurityUpdate {
 		return securityUpdateAvailableWarnable, true
 	}
