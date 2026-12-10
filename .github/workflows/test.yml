@@ -32,6 +32,7 @@ concurrency:
 
 jobs:
   gomod-cache:
+    if: github.repository == 'tailscale/tailscale'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     outputs:
@@ -838,7 +839,7 @@ jobs:
         key: tsvet-${{ hashFiles('src/go.toolchain.next.rev', 'src/go.sum') }}-${{ github.run_id }}
 
   notify_slack:
-    if: always()
+    if: github.repository == 'tailscale/tailscale' && (always())
     # Any of these jobs failing causes a slack notification.
     needs:
       - android
@@ -922,7 +923,7 @@ jobs:
         payload-file-path: payload.json
 
   merge_blocker:
-    if: always()
+    if: github.repository == 'tailscale/tailscale' && (always())
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     needs:
@@ -950,7 +951,7 @@ jobs:
    # enforce these. No flaky tests are allowed in these jobs. (We don't want flaky
    # tests anywhere, really, but a flaky test here prevents merging.)
   check_mergeability_strict:
-    if: always()
+    if: github.repository == 'tailscale/tailscale' && (always())
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     needs:
@@ -972,7 +973,7 @@ jobs:
         jobs: ${{ toJSON(needs) }}
 
   check_mergeability:
-    if: always()
+    if: github.repository == 'tailscale/tailscale' && (always())
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     needs:
