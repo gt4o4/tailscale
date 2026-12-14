@@ -20,9 +20,10 @@ jobs:
   request-k8s-review:
     # Skip draft PRs and fork PRs, since fork PRs do not have access to the
     # repository secrets needed to mint a GitHub App token.
-    if: github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository
+    if: github.repository == 'tailscale/tailscale' && github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository
     name: Request K8s Review
     runs-on: ubuntu-latest
+    permissions: {}
     steps:
       - name: Get access token
         uses: actions/create-github-app-token@f8d387b68d61c58ab83c6c016672934102569859 # v3.0.0
