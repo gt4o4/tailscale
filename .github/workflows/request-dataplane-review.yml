@@ -13,7 +13,7 @@ jobs:
   request-dataplane-review:
     # Skip draft PRs and fork PRs, since fork PRs do not have access to the
     # repository secrets needed to mint a GitHub App token.
-    if: github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository
+    if: github.repository == 'tailscale/tailscale' && github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository
     name: Request Dataplane Review
     runs-on: ubuntu-latest
     steps:
